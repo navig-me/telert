@@ -5,6 +5,11 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    ignore:
+      # playsound 1.3.0 sdist fails to build under pip build isolation
+      # (OSError: could not get source code); keep the 1.2.2 pin.
+      - dependency-name: "playsound"
+        versions: [">=1.3.0"]
 
   # Enable version updates for GitHub Actions
   - package-ecosystem: "github-actions"

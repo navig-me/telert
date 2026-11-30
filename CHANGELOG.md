@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.1 (2026-11-30)
+- Docker image now builds on `python:3.15-slim`; verified the full test suite, CLI and server mode inside it
+- Update GitHub Actions: `actions/checkout` v7, `actions/setup-node` v7, `docker/build-push-action` v7, `docker/metadata-action` v6, `docker/setup-buildx-action` v4
+- Keep `playsound==1.2.2` pinned: 1.3.0 still fails to build (`Failed to build 'playsound' when getting requirements to build wheel`, re-verified on Python 3.15); Dependabot now ignores it
+- Fix Docker server: `/` returned HTTP 500 without bundled static files, and `/status` plus the error-response paths crashed because a route function shadowed FastAPI's `status` import
+
 ## 0.3.0 (2026-11-27)
 - Add XMPP provider (`telert config xmpp`, `configure_xmpp`, `TELERT_XMPP_*`); requires optional `pip install "telert[xmpp]"` (slixmpp) (#12)
 - Add multiple named targets per provider (e.g. `telert config discord --name alerts`, `--provider alerts` / `discord:alerts`) and a global `--config PATH` flag / `TELERT_CONFIG` env var to select the config file; existing configs keep working (#9)

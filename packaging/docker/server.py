@@ -21,7 +21,7 @@ has_static = static_dir.exists()
 app = FastAPI(
     title="Telert API",
     description="Send notifications from HTTP requests to various messaging services",
-    version="0.3.0",
+    version="0.3.1",
 )
 
 # Serve static files if directory exists
@@ -65,11 +65,11 @@ async def root():
     if has_static and (static_dir / "index.html").exists():
         with open(static_dir / "index.html", "r") as f:
             return f.read()
-    return {"status": "ok", "message": "Telert API is running"}
+    return JSONResponse({"status": "ok", "message": "Telert API is running"})
 
 
 @app.get("/status", tags=["Info"])
-async def status():
+async def get_status():
     """Check if any messaging providers are configured."""
     providers_list = list_providers()
 
@@ -101,7 +101,7 @@ async def status():
         )
 
     return JSONResponse(
-        status_code=status.HTTP_200_OK,
+        status_code=200,
         content={
             "status": "configured",
             "providers": providers_info,

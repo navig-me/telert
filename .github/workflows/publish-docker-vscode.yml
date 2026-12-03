@@ -109,7 +109,7 @@ jobs:
         vsce package
 
     - name: Upload VSIX as artifact
-      uses: actions/upload-artifact@v6
+      uses: actions/upload-artifact@v7
       with:
         name: telert-vscode-${{ steps.version.outputs.EXT_VERSION }}.vsix
         path: vscode-telert/telert-vscode-${{ steps.version.outputs.EXT_VERSION }}.vsix

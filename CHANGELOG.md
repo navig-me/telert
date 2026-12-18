@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.3.2 (2026-12-18)
+- Fix network monitor ignoring an explicit `expected_status` of `0`; the status is now compared whenever it is set (#47, thanks @hemanthexe)
+
 ## 0.3.1 (2026-11-30)
 - Docker image now builds on `python:3.15-slim`; verified the full test suite, CLI and server mode inside it
 - Update GitHub Actions: `actions/checkout` v7, `actions/setup-node` v7, `docker/build-push-action` v7, `docker/metadata-action` v6, `docker/setup-buildx-action` v4

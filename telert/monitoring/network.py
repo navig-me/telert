@@ -232,7 +232,7 @@ class NetworkMonitor(Monitor):
             
             # Check status code
             status_ok = True
-            if self.expected_status and response.status_code != self.expected_status:
+            if self.expected_status is not None and response.status_code != self.expected_status:
                 status_ok = False
             
             # Check content
